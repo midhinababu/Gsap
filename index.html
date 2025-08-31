@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herbal Aura</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      background: rgb(255, 255, 255);
+    }
+
+    .headinh{
+        font-size: xx-large;
+        font-weight: 500;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2); /* semi-transparent */
+    backdrop-filter: blur(10px); /* blur effect */
+    -webkit-backdrop-filter: blur(10px); /* for Safari */
+    border-bottom: 0px solid rgba(255, 255, 255, 0.3);
+    z-index: 9999; /* stay above everything */
+  }
+  .navbar a {
+    color: #000;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+  }
+  .navbar a:hover {
+    color: #413713;
+  }
+.navbar .logo{
+    font-size: x-large;
+    font-weight: 100;
+}
+
+
+
+    .container {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .image1 {
+      background-image: url("./images/bgplain.png");
+      filter: blur(8px);
+      z-index: 1;
+    }
+
+    .image2 {
+      background-image: url("./images/she.png");
+      opacity: 0;
+      z-index: 2;
+    }
+
+    .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgb(5, 5, 5);
+      font-size: 2.5rem;
+      font-weight:lighter;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      text-align: center;
+      z-index: 3;
+    }
+    .para{
+        font-size:medium;
+    }
+    .text2 {
+        color: #1a1a1a;
+      left: 10%;
+      transform: translateY(-50%);
+      text-align: left;
+      opacity: 0;
+    }
+    /* Spacer so we can scroll */
+    .spacer {
+      height: 600px;
+      background: rgb(248, 246, 235);
+    }
+
+    .cards-section {
+      padding: 50px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgb(236, 226, 182);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transform: scale(1);
+    }
+    .card img {
+      width: 100%;
+      height: 350px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .card p {
+      margin: 10px;
+      font-weight: bold;
+    }
+ .card-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4CAF50; /* herbal green */
+  background: #f0fdf4;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+    footer {
+      background: #f5deb3; /* Similar bluish background */
+      color: #2b0c27;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    footer h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      margin: 5px 0;
+      font-size: 1rem;
+      color: #1a1a1a;
+    }
+
+    footer p.bold {
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 1.2rem;
+    }
+
+    .social-icon {
+      margin-top: 25px;
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      background: #2b0c27;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #444;
+    }
+
+
+    .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  color: #444; /* default color */
+  font-size: 24px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #4CAF50; /* change color on hover */
+  transform: scale(1.2);
+}
+
+/* scroll images */
+.image-wrapper {
+      padding: 50px;
+      display: flex;
+      gap: 20px;
+      width: max-content;
+    }
+
+    .scroller {
+      display: flex;
+      gap: 20px;
+    }
+
+    .scroller img {
+      width: 200px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .scroller img:hover {
+      transform: scale(1.1);
+    }
+
+    .letter {
+      display: inline-block;
+      opacity: 0;
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Herbal Aura</div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#cards">Gallery</a>
+          <a href="#cards">Products</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+  <div class="container">
+    <div class="bg image1"></div>
+    <div class="bg image2"></div>
+
+    <div class="text text1">Herbal Aura<br><p class="para">The Pure Touch of Nature</p></div>
+    <div class="text text2">Glow with the Power of Herbs<br><p class="para">Discover timeless beauty through herbs, crafted gently for you.</p></div>
+  </div>
+
+
+  <!-- Spacer to allow scroll -->
+  <div class="spacer">
+    <div style="padding:20px ; text-align: center;"><p class="headinh">Botanical Care for Beautiful Skin</p>
+     <p style="margin-top:10px;text-align:justify;line-height: 1.8; ">
+        Natural skin care focuses on using ingredients derived from nature, such as plant extracts, essential oils, herbs, and natural butters, to nourish and protect the skin without harsh chemicals. It emphasizes gentle, eco-friendly formulations that work in harmony with the skin’s natural balance, promoting hydration, radiance, and long-term health. By avoiding synthetic additives, natural skin care reduces the risk of irritation and supports a more sustainable approach to beauty, making it a healthier choice for both the skin and the environment.
+    
+    </p></div>
+     
+
+    <div class="image-wrapper">
+        <div class="scroller">
+           
+            <img src="./images/gallery5.png" alt="">
+          <img src="./images/gallery2.png" alt="">
+          <img src="./images/gallery1.png" alt="">
+          <img src="./images/gallery7.png" alt="">
+          <img src="./images/gallery6.png" alt="">
+          <img src="./images/gallery3.png" alt="">
+          <img src="./images/gallery4.png" alt="">
+        </div>
+        <div class="scroller">
+          <!-- duplicate set for seamless loop -->
+      
+          <img src="./images/gallery5.png" alt="">
+        <img src="./images/gallery2.png" alt="">
+        <img src="./images/gallery1.png" alt="">
+        <img src="./images/gallery7.png" alt="">
+        <img src="./images/gallery6.png" alt="">
+        <img src="./images/gallery3.png" alt="">
+        <img src="./images/gallery4.png" alt="">
+        </div>
+      </div>
+
+  </div>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <p style="text-align:center; padding-bottom:20px" class="headinh"> Your Skincare Essentials</p>
+        <div class="cards-grid">
+          <div class="card">
+            <img src="./images/product1.png" alt="Card 1">
+            <p>Hair Serum</p>
+            <p class="card-price">$30</p>
+          </div>
+          <div class="card">
+            <img src="./images/product2.png" alt="Card 2">
+            <p>Face Mask</p>
+            <p class="card-price">$20</p>
+          </div>
+          <div class="card">
+            <img src="./images/product3.png" alt="Card 3">
+            <p>Shampo</p>
+            <p class="card-price">$45</p>
+          </div>
+          <div class="card">
+            <img src="./images/product4.png" alt="Card 4">
+            <p>Sheet Mask</p>
+            <p class="card-price">$10</p>
+          </div>
+          <div class="card">
+            <img src="./images/product5.png" alt="Card 5">
+            <p>face serum</p>
+            <p class="card-price">$40</p>
+          </div>
+          <div class="card">
+            <img src="./images/product6.png" alt="Card 6">
+            <p>Conditioner</p>
+            <p class="card-price">$37</p>
+          </div>
+          <div class="card">
+            <img src="./images/product7.png" alt="Card 6">
+            <p>Body lotion</p>
+            <p class="card-price">$28</p>
+          </div>
+          <div class="card">
+            <img src="./images/product8.png" alt="Card 6">
+            <p>Lip Stick</p>
+            <p class="card-price">$57</p>
+          </div>
+          <div class="card">
+            <img src="./images/product9.png" alt="Card 6">
+            <p>Lip Balm</p>
+            <p class="card-price">$48</p>
+          </div>
+          <div class="card">
+            <img src="./images/product0.png" alt="Card 6">
+            <p>Brightening Cream</p>
+            <p class="card-price">$29</p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <h1>Herbal Aura</h1>
+        <p>Herbal Aura is dedicated to bringing you pure, natural skincare made with the healing power of herbs.</p>
+        <p>Reviving Skin, Naturally With Herbal Essence.</p>
+        <br>
+        <p><strong>Tuesday to Saturday</strong></p>
+        <p>12pm - 8pm</p>
+        <p class="bold">602.441.5060</p>
+     <!-- <div > <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a></div>   -->
+     <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+      </footer>
+    
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Blur out first image + fade out text1
+    gsap.to(".image1", {
+      filter: "blur(0px)",
+      scrollTrigger: {
+        trigger: ".container",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    gsap.to(".text1", {
+      opacity: 0,
+      scrollTrigger: {
+        trigger: ".container",
+        start: "top top",
+        end: "10% top",
+        scrub: true
+      }
+    });
+
+    // Fade in second image + text2
+    gsap.to(".image2", {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: ".spacer", // start transition when spacer comes in
+        start: "top bottom",
+        end: "top center",
+        scrub: true
+      }
+    });
+
+    gsap.to(".text2", {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: ".spacer",
+        start: "top bottom",
+        end: "top 50%",
+        scrub: true
+      }
+    });
+
+    gsap.registerPlugin(ScrollTrigger);
+
+// Staggered Reveal (on every scroll up/down)
+gsap.from(".card", {
+  y: 50,
+  opacity: 0,
+  duration: 0.8,
+  stagger: 0.2,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".cards-grid",
+    start: "top 80%",
+    toggleActions: "restart none restart none", // play again on enter/leave back
+  }
+});
+
+// Image Zoom on Hover
+document.querySelectorAll(".card img").forEach(img => {
+  img.addEventListener("mouseenter", () => {
+    gsap.to(img, { scale: 1.1, duration: 0.5, ease: "power3.out" });
+  });
+  img.addEventListener("mouseleave", () => {
+    gsap.to(img, { scale: 1, duration: 0.5, ease: "power3.out" });
+  });
+});
+
+
+gsap.to(".scroller", {
+      xPercent: -100,
+      repeat: -1,
+      duration: 20,
+      ease: "linear"
+    });
+
+  // Split text into letters
+  const heading = document.querySelector(".headinh");
+    const letters = heading.textContent.split("");
+    heading.innerHTML = letters.map(letter =>
+      `<span class="letter">${letter === " " ? "&nbsp;" : letter}</span>`
+    ).join("");
+
+    // Animate when the element comes into view
+    gsap.to(".letter", {
+      scrollTrigger: {
+        trigger: ".headinh",
+        start: "top 80%", // when top of heading is 80% down viewport
+      },
+      opacity: 1,
+      duration: 0.05,
+      stagger: 0.08,
+      ease: "none"
+    });
+
+  </script>
+</body>
+</html>
+
